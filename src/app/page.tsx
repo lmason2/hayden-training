@@ -1,18 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-import HeroCarousel from "./components/HeroCarousel";
 
 /* ─── Content ────────────────────────────────────────────────────────────────
    Swap copy and assets here when ready.
 ──────────────────────────────────────────────────────────────────────────── */
 
 const HERO = {
-  eyebrow: "Private Performance Training",
-  headingLine1: "Strength for longevity",
-  headingLine2: "and elevated living.",
-  body: "Bespoke coaching for those who demand precision, discretion, and results that last a lifetime.",
-  ctaPrimary: "Begin Your Practice",
-  ctaSecondary: "Explore Services",
+  eyebrow: "", // was "Strength Training for Women"
+  // Each pair is two lines: plain text, then the italic accent line
+  headingLines: [
+    { plain: "Built for how", italic: "you move." },
+    { plain: "Designed for how", italic: "you live." },
+  ],
+  // Color of the italic lines: "var(--hm-terracotta)" or "var(--color-primary)" (black)
+  italicColor: "var(--hm-terracotta)",
+  body: "Coaching built on functional strength and intentional movement, so you feel capable in every season of life: on the field, in the gym, and for decades to come.",
+  ctaPrimary: "Start Training",
+  ctaSecondary: "How I Coach",
 };
 
 const SERVICES = [
@@ -20,57 +24,63 @@ const SERVICES = [
     id: "personal-training",
     number: "01",
     title: "Private Training",
-    subtitle: "In-Person · Studio",
+    subtitle: "One-on-One",
     description:
-      "One-to-one sessions built around your physiology, schedule, and long-term ambitions. Strength, mobility, and conditioning — curated for the long game.",
+      "60-minute sessions built for your physiology, lifestyle, and long-term goals. Private training is hands-on and technique-focused, with results that last.",
   },
   {
-    id: "distance-coaching",
+    id: "small-group",
     number: "02",
-    title: "Distance Running",
-    subtitle: "Remote Coaching",
+    title: "Small Group Classes",
+    subtitle: "Community",
     description:
-      "Structured programmes from 5K to marathon. Precision planning, weekly reviews, data-informed adjustments, and direct coach access throughout.",
+      "Strength training in a group of 3–4 people. Personal attention to form, with the energy and accountability of training together.",
   },
   {
     id: "online-programs",
     number: "03",
-    title: "Online Programmes",
-    subtitle: "Self-Directed",
+    title: "Online Programs",
+    subtitle: "Self-Paced",
     description:
-      "Expertly designed training systems you can follow from anywhere. The same rigour and structure — without the full coaching commitment.",
+      "Fully customized training plans you can follow from anywhere. Train on your terms, with expert guidance every step of the way.",
   },
 ];
 
 const ABOUT = {
-  eyebrow: "The Coach",
-  heading: "Hayden Mason",
+  eyebrow: "About Me",
+  heading: "Hi, I’m Hayden",
   body: [
-    "A certified performance coach with a background spanning strength training, mobility, and distance athletics — Hayden's methodology is grounded in the conviction that true fitness is a lifelong practice, not a destination.",
-    "Working with a selective clientele across private studio and remote settings, the focus is on building sustainable, intelligent systems that honour the body's long-term potential rather than chasing short-term results.",
-    "Every programme is designed with intention: precise, deeply personalised, and built to evolve alongside the individual.",
+    "I'm a NASM-certified personal trainer and private running coach. As a former collegiate distance runner at Arizona State University, I've built my life around movement, and now I help others do the same. I work with clients in person across Arcadia and Scottsdale, and virtually nationwide.",
+    "My path with fitness hasn't always been smooth. For years, I battled injuries and setbacks. That season taught me patience and perseverance, but above all, it taught me that every body is different. Training should be thoughtfully tailored to address your weaknesses and keep you strong for the long run.",
+    "That belief is the foundation of my philosophy. I take a holistic approach, starting with how your body is uniquely designed to move, then exploring where we can refine. I want every woman I work with to trust her body, understand its strengths, and carry that confidence into every part of her life.",
   ],
 };
 
 const PHILOSOPHY = {
+  eyebrow: "My Philosophy",
   statement:
-    "True strength is not the peak of intensity — it is the accumulation of years of intelligent, intentional practice.",
+    "Movement is the foundation of a healthy mind and body. It heals, it restores, and it gives you the strength to enjoy life to the fullest.",
+  pillars: [
+    { title: "Functional Strength", belief: "The real benefits of training happen outside the gym. I focus on movements that carry over into your everyday life, so you feel strong in everything you do." },
+    { title: "Intentional Movement", belief: "How you move matters more than how much you move. Bringing purpose to every rep keeps your body healthy, sharpens your mind, and builds results that last." },
+    { title: "Longevity", belief: "Fitness isn't a season, it's a lifestyle. The strength you build today creates vitality for years to come, giving you more energy and more time with the people you love." },
+  ],
 };
 
 const TESTIMONIALS = [
   {
     id: 1,
     quote:
-      "Working with Hayden changed my relationship with training entirely. The approach is thoughtful, sustainable, and remarkably effective.",
-    name: "C. M.",
-    role: "Client since 2022",
+      "I love every opportunity I get to work with Hayden! Her workouts are challenging but they are so rewarding, both mentally and physically.",
+    name: "Rachel B.",
+    role: "Client since August",
   },
   {
     id: 2,
     quote:
-      "I have trained with coaches across three continents. This is the first programme that genuinely prioritised my longevity alongside my performance.",
-    name: "A. R.",
-    role: "Marathon Runner",
+      "Working with Hayden as my personal trainer has been a joy during my pregnancy! She prioritized my needs and goals and developed the perfect training program for me in this season.",
+    name: "Mekena M.",
+    role: "Client since November",
   },
 ];
 
@@ -93,19 +103,22 @@ export default function Home() {
 function Hero() {
   return (
     <section
-      className="relative min-h-screen flex items-center"
+      className="relative min-h-screen flex flex-col"
       style={{ backgroundColor: "var(--color-bg)", paddingTop: "5rem" }}
     >
+      <div className="flex-1 flex items-center">
       <div className="mx-auto max-w-6xl w-full px-8 py-16 grid lg:grid-cols-2 gap-16 items-center">
 
         {/* Text */}
         <div className="flex flex-col gap-8 animate-fade-in-up">
 
-          {/* Eyebrow */}
-          <div className="flex items-center gap-4">
-            <div style={{ height: "2px", width: "20px", backgroundColor: "var(--hm-terracotta)" }} />
-            <span className="label-caps">{HERO.eyebrow}</span>
-          </div>
+          {/* Eyebrow — hidden for now; set HERO.eyebrow to a non-empty string to bring it back */}
+          {HERO.eyebrow && (
+            <div className="flex items-center gap-4">
+              <div style={{ height: "2px", width: "20px", backgroundColor: "var(--hm-terracotta)" }} />
+              <span className="label-caps">{HERO.eyebrow}</span>
+            </div>
+          )}
 
           {/* Headline */}
           <h1
@@ -118,9 +131,14 @@ function Hero() {
               color: "var(--color-primary)",
             }}
           >
-            {HERO.headingLine1}
-            <br />
-            <em style={{ fontStyle: "italic" }}>{HERO.headingLine2}</em>
+            {HERO.headingLines.map((pair) => (
+              <span key={pair.plain} className="block">
+                <span className="block">{pair.plain}</span>
+                <em className="block" style={{ fontStyle: "italic", color: HERO.italicColor }}>
+                  {pair.italic}
+                </em>
+              </span>
+            ))}
           </h1>
 
           {/* Body */}
@@ -136,8 +154,8 @@ function Hero() {
             <Link href="/contact" className="btn-primary">
               {HERO.ctaPrimary}
             </Link>
-            <Link
-              href="/#services"
+            <a
+              href="#services"
               className="label-caps transition-opacity duration-300 hover:opacity-100"
               style={{
                 color: "var(--color-muted)",
@@ -147,7 +165,7 @@ function Hero() {
               }}
             >
               {HERO.ctaSecondary}
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -161,9 +179,18 @@ function Hero() {
               maxHeight: "600px",
               overflow: "hidden",
               border: "1px solid var(--color-border)",
+              zIndex: 1,
             }}
           >
-            <HeroCarousel />
+            <Image
+              src="/hayden.JPG"
+              alt="Hayden Mason"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              style={{ objectPosition: "center 35%" }}
+              priority
+            />
           </div>
           {/* Decorative offset frame */}
           <div
@@ -174,19 +201,13 @@ function Hero() {
               height: "100%",
               border: "1.5px solid var(--hm-sage)",
               opacity: 0.55,
+              zIndex: 0,
             }}
           />
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        aria-hidden="true"
-      >
-        <div className="h-10 w-px" style={{ backgroundColor: "var(--color-border)" }} />
-        <span className="label-caps" style={{ fontSize: "0.55rem" }}>Scroll</span>
       </div>
+
     </section>
   );
 }
@@ -197,40 +218,56 @@ function Statement() {
   return (
     <section
       id="philosophy"
-      className="py-24 md:py-36"
+      className="py-24 md:py-32"
       style={{ backgroundColor: "var(--hm-dust-blue)", scrollMarginTop: "5rem" }}
     >
-      <div className="mx-auto max-w-4xl px-8 text-center">
+      <div className="mx-auto max-w-6xl px-8">
 
-        <div className="flex items-center justify-center gap-6 mb-12">
-          <div className="h-px flex-1" style={{ backgroundColor: "rgba(46,41,37,0.2)" }} />
-          <div
-            className="w-2 h-2 rotate-45"
-            style={{ backgroundColor: "var(--hm-terracotta)" }}
-          />
-          <div className="h-px flex-1" style={{ backgroundColor: "rgba(46,41,37,0.2)" }} />
+        {/* Heading */}
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="label-caps" style={{ color: "var(--hm-olive)" }}>
+            {PHILOSOPHY.eyebrow}
+          </span>
+          <p
+            className="mt-6 text-2xl sm:text-3xl md:text-4xl leading-relaxed"
+            style={{
+              fontFamily: "var(--font-cormorant), Georgia, serif",
+              fontWeight: 300,
+              color: "var(--hm-charcoal)",
+            }}
+          >
+            {PHILOSOPHY.statement}
+          </p>
         </div>
 
-        <blockquote
-          className="text-2xl sm:text-3xl md:text-4xl leading-relaxed"
-          style={{
-            fontFamily: "var(--font-cormorant), Georgia, serif",
-            fontWeight: 300,
-            fontStyle: "italic",
-            color: "var(--hm-charcoal)",
-          }}
-        >
-          &ldquo;{PHILOSOPHY.statement}&rdquo;
-        </blockquote>
+        {/* Divider */}
+        <div className="h-px my-14 md:my-16" style={{ backgroundColor: "rgba(46,41,37,0.2)" }} />
 
-        <div className="flex items-center justify-center gap-6 mt-12">
-          <div className="h-px flex-1" style={{ backgroundColor: "rgba(46,41,37,0.2)" }} />
-          <div
-            className="w-2 h-2 rotate-45"
-            style={{ backgroundColor: "var(--hm-terracotta)" }}
-          />
-          <div className="h-px flex-1" style={{ backgroundColor: "rgba(46,41,37,0.2)" }} />
-        </div>
+        {/* Pillars */}
+        <ul className="mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-12">
+          {PHILOSOPHY.pillars.map((pillar) => (
+            <li key={pillar.title} className="flex flex-col items-center text-center gap-3">
+              <div
+                className="w-2 h-2 rotate-45 mb-2"
+                style={{ backgroundColor: "var(--hm-terracotta)" }}
+                aria-hidden="true"
+              />
+              <h3
+                className="text-xl lg:text-2xl whitespace-nowrap"
+                style={{
+                  fontFamily: "var(--font-cormorant), Georgia, serif",
+                  fontWeight: 400,
+                  color: "var(--hm-charcoal)",
+                }}
+              >
+                {pillar.title}
+              </h3>
+              <p className="text-sm leading-relaxed max-w-xs" style={{ color: "rgba(46,41,37,0.72)" }}>
+                {pillar.belief}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -251,7 +288,7 @@ function Services() {
         <div className="mb-16 md:mb-20">
           <div className="flex items-center gap-4 mb-6">
             <div style={{ height: "2px", width: "20px", backgroundColor: "var(--hm-sage)" }} />
-            <span className="label-caps">The Method</span>
+            <span className="label-caps">Services</span>
           </div>
           <h2
             className="text-4xl sm:text-5xl md:text-6xl"
@@ -265,7 +302,7 @@ function Services() {
           >
             A considered approach
             <br />
-            <em style={{ fontStyle: "italic" }}>to every discipline.</em>
+            <em style={{ fontStyle: "italic" }}>to every client.</em>
           </h2>
         </div>
 
@@ -342,7 +379,7 @@ function ServiceCard({
         {service.description}
       </p>
 
-      {/* Enquire link */}
+      {/* Inquire link */}
       <Link
         href="/contact"
         className="self-start label-caps mt-auto pb-0.5 transition-colors duration-300 hover:opacity-100"
@@ -352,7 +389,7 @@ function ServiceCard({
           opacity: 0.7,
         }}
       >
-        Enquire →
+        Inquire →
       </Link>
     </div>
   );
@@ -393,12 +430,12 @@ function About() {
               }}
             >
               <Image
-                src="/hayden.JPG"
+                src="/hayden-about.jpg"
                 alt="Hayden Mason"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover object-top"
-                priority
+                className="object-cover"
+                style={{ objectPosition: "center bottom" }}
               />
             </div>
           </div>
@@ -453,19 +490,13 @@ function About() {
 function Testimonials() {
   return (
     <section
-      className="py-24 md:py-36"
+      className="py-16 md:py-24"
       style={{ backgroundColor: "var(--color-primary)" }}
     >
       <div className="mx-auto max-w-6xl px-8">
 
         {/* Header */}
-        <div className="mb-16">
-          <div className="flex items-center gap-4 mb-6">
-            <div style={{ height: "2px", width: "20px", backgroundColor: "var(--hm-sage)" }} />
-            <span className="label-caps" style={{ color: "var(--hm-sage)" }}>
-              Client Perspectives
-            </span>
-          </div>
+        <div className="mb-10">
           <h2
             className="text-4xl sm:text-5xl"
             style={{
@@ -486,7 +517,7 @@ function Testimonials() {
           {TESTIMONIALS.map((t, index) => (
             <div
               key={t.id}
-              className="p-10 flex flex-col justify-between gap-8"
+              className="p-8 md:p-10 flex flex-col justify-between gap-6"
               style={{
                 borderBottom: "1px solid rgba(255,255,255,0.1)",
                 borderRight:
@@ -522,9 +553,9 @@ function Testimonials() {
         </div>
 
         {/* CTA */}
-        <div className="mt-16 text-center">
+        <div className="mt-12 text-center">
           <Link href="/contact" className="btn-outline-light">
-            Begin Your Practice
+            Start Your Journey
           </Link>
         </div>
       </div>

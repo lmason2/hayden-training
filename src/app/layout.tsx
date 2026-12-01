@@ -16,9 +16,9 @@ const cormorant = Cormorant_Garamond({
 /* ─── Metadata ───────────────────────────────────────────────────────────── */
 
 export const metadata: Metadata = {
-  title: "Hayden Mason | Private Performance & Longevity Training",
+  title: "Hayden Mason Fitness | Strength Training for Women",
   description:
-    "Bespoke performance coaching for longevity and elevated living. Private training, distance running coaching, and precision programming for those who demand lasting results.",
+    "Functional strength training, intentional movement, sports performance, and longevity coaching for women. Private one-on-one training, small group classes, and online programs.",
 };
 
 /* ─── Root Layout ────────────────────────────────────────────────────────── */
@@ -62,7 +62,7 @@ function Nav() {
       <div className="mx-auto max-w-6xl flex items-center justify-between px-8 py-5">
 
         {/* Wordmark */}
-        <Link href="/" className="flex flex-col items-start" style={{ opacity: 1 }}>
+        <Link href="/" className="flex flex-col items-center" style={{ opacity: 1 }}>
           <span
             className="tracking-[0.22em] uppercase transition-opacity duration-300 hover:opacity-60"
             style={{
@@ -75,7 +75,7 @@ function Nav() {
             Hayden Mason
           </span>
           <span className="label-caps mt-0.5" style={{ fontSize: "0.58rem" }}>
-            Private Training
+            Fitness
           </span>
         </Link>
 
@@ -122,7 +122,7 @@ function Footer() {
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-10">
 
           {/* Brand */}
-          <div>
+          <div className="flex flex-col items-center">
             <p
               className="tracking-[0.22em] uppercase"
               style={{
@@ -135,7 +135,7 @@ function Footer() {
               Hayden Mason
             </p>
             <p className="label-caps mt-1" style={{ fontSize: "0.58rem" }}>
-              Private Performance Training
+              Fitness
             </p>
           </div>
 
@@ -155,14 +155,16 @@ function Footer() {
             </div>
             <div className="flex gap-6">
               <a
-                href="#"
+                href="https://www.instagram.com/haydensparks/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="label-caps transition-opacity duration-300 hover:opacity-100"
                 style={{ opacity: 0.45 }}
               >
                 Instagram
               </a>
               <a
-                href="mailto:hello@hayden.com"
+                href="mailto:hayden@masonendurance.com"
                 className="label-caps transition-opacity duration-300 hover:opacity-100"
                 style={{ opacity: 0.45 }}
               >
@@ -173,27 +175,12 @@ function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="thin-line my-10" />
+        <div className="thin-line my-8" />
 
         {/* Bottom row */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <blockquote
-            className="text-xl leading-relaxed"
-            style={{
-              fontFamily: "var(--font-cormorant), Georgia, serif",
-              fontWeight: 300,
-              fontStyle: "italic",
-              color: "var(--color-muted)",
-              maxWidth: "32rem",
-            }}
-          >
-            &ldquo;Strength is not built in moments of intensity — it is forged through
-            years of intelligent, intentional practice.&rdquo;
-          </blockquote>
-          <p className="label-caps shrink-0" style={{ opacity: 0.38, fontSize: "0.6rem" }}>
-            © {new Date().getFullYear()} Hayden Mason
-          </p>
-        </div>
+        <p className="label-caps" style={{ opacity: 0.38, fontSize: "0.6rem" }}>
+          © {new Date().getFullYear()} Hayden Mason
+        </p>
       </div>
     </footer>
   );

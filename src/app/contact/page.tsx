@@ -1,13 +1,16 @@
 import Link from "next/link";
+import ContactForm from "./ContactForm";
 
 /* ─── Content ────────────────────────────────────────────────────────────────
    TODO: Update email, Instagram handle, and booking link.
 ──────────────────────────────────────────────────────────────────────────── */
 
 const CONTACT_INFO = {
-  email:        "hello@hayden.com",  // ← real email
-  instagram:    "@hayden",            // ← IG handle
-  instagramUrl: "#",                  // ← real IG URL
+  email:        "hayden@masonendurance.com",
+  phone:        "602-500-6096",
+  phoneHref:    "tel:+16025006096",
+  instagram:    "@haydensparks",
+  instagramUrl: "https://www.instagram.com/haydensparks/",
 };
 
 /* ─── Page ────────────────────────────────────────────────────────────────── */
@@ -47,8 +50,8 @@ export default function ContactPage() {
             className="mt-6 text-sm leading-relaxed max-w-md"
             style={{ color: "var(--color-muted)", letterSpacing: "0.025em" }}
           >
-            Ready to get started, or simply want to learn more? Reach out — I respond
-            to all enquiries personally within 24–48 hours.
+            Ready to train together, or simply want to learn more? Reach out! I respond
+            to all inquiries within 24 hours to schedule a free consultation.
           </p>
         </div>
       </div>
@@ -90,6 +93,18 @@ export default function ContactPage() {
                   className="py-4"
                   style={{ borderTop: "1px solid var(--color-border)" }}
                 >
+                  <p className="label-caps mb-1.5" style={{ fontSize: "0.6rem" }}>Phone</p>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="link-accent-hover text-sm"
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
+                </div>
+                <div
+                  className="py-4"
+                  style={{ borderTop: "1px solid var(--color-border)" }}
+                >
                   <p className="label-caps mb-1.5" style={{ fontSize: "0.6rem" }}>Instagram</p>
                   <a
                     href={CONTACT_INFO.instagramUrl}
@@ -101,22 +116,6 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-            </div>
-
-            {/* Pull quote — desktop only */}
-            <div className="hidden lg:block">
-              <div className="thin-line mb-8" />
-              <blockquote
-                className="text-xl leading-relaxed"
-                style={{
-                  fontFamily: "var(--font-cormorant), Georgia, serif",
-                  fontWeight: 300,
-                  fontStyle: "italic",
-                  color: "var(--color-muted)",
-                }}
-              >
-                &ldquo;Every practice begins with a single conversation.&rdquo;
-              </blockquote>
             </div>
 
             {/* Back link */}
@@ -135,105 +134,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-/* ─── Contact Form ────────────────────────────────────────────────────────── */
-/* TODO: Wire up to a form backend (Resend, Formspree, or Next.js Server Action) */
-
-function ContactForm() {
-  return (
-    <form
-      className="flex flex-col gap-8 p-10 md:p-12"
-      style={{ border: "1px solid var(--color-border)" }}
-    >
-      <div className="grid sm:grid-cols-2 gap-8">
-        <Field label="Name" name="name" type="text" placeholder="Your name" />
-        <Field label="Email" name="email" type="email" placeholder="your@email.com" />
-      </div>
-
-      {/* Service select */}
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor="interest"
-          className="label-caps"
-          style={{ fontSize: "0.6rem" }}
-        >
-          I&apos;m interested in
-        </label>
-        <select
-          id="interest"
-          name="interest"
-          className="field-underline"
-          style={{ cursor: "pointer" }}
-        >
-          <option value="">Select a service</option>
-          <option value="personal-training">Private Training</option>
-          <option value="distance-coaching">Distance Running Coaching</option>
-          <option value="online-programs">Online Programmes</option>
-          <option value="other">Something else</option>
-        </select>
-      </div>
-
-      {/* Message textarea */}
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor="message"
-          className="label-caps"
-          style={{ fontSize: "0.6rem" }}
-        >
-          Tell me about your goals
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={6}
-          placeholder="A little context goes a long way…"
-          className="field-underline"
-          style={{ resize: "none" }}
-        />
-      </div>
-
-      {/* Submit */}
-      <div className="pt-2">
-        <button type="submit" className="btn-primary">
-          Send Enquiry
-        </button>
-      </div>
-    </form>
-  );
-}
-
-/* ─── Field ───────────────────────────────────────────────────────────────── */
-
-function Field({
-  label,
-  name,
-  type,
-  placeholder,
-}: {
-  label: string;
-  name: string;
-  type: string;
-  placeholder: string;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label
-        htmlFor={name}
-        className="label-caps"
-        style={{ fontSize: "0.6rem" }}
-      >
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        placeholder={placeholder}
-        className="field-underline"
-      />
     </div>
   );
 }
