@@ -17,10 +17,20 @@ const cormorant = localFont({
 
 /* ─── Metadata ───────────────────────────────────────────────────────────── */
 
+const SITE_TITLE = "Hayden Mason Fitness | Personal Training in Arcadia & Scottsdale";
+const SITE_DESCRIPTION =
+  "Functional strength coaching with NASM-certified trainer Hayden Mason. Private training, small group classes, and online programs in Arcadia, Scottsdale, and nationwide.";
+
 export const metadata: Metadata = {
-  title: "Hayden Mason Fitness | Strength Training for Women",
-  description:
-    "Functional strength training, intentional movement, sports performance, and longevity coaching for women. Private one-on-one training, small group classes, and online programs.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  // Used for link previews in texts and social apps
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Hayden Mason Fitness",
+    type: "website",
+  },
 };
 
 /* ─── Root Layout ────────────────────────────────────────────────────────── */
